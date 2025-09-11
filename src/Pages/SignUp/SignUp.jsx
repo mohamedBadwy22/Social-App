@@ -1,13 +1,12 @@
-import React, { useState } from 'react'
-import {Form, Input, Button, RadioGroup, Radio} from "@heroui/react";
-import { useForm } from 'react-hook-form';
+import React, { useState } from "react";
+import { Form, Input, Button, RadioGroup, Radio } from "@heroui/react";
+import { Controller, useForm } from "react-hook-form";
 import zod from "zod";
-import { zodResolver } from '@hookform/resolvers/zod';
+import { zodResolver } from "@hookform/resolvers/zod";
 import { FaRegHandPointer } from "react-icons/fa";
-import toast, { Toaster } from 'react-hot-toast';
-import axios from 'axios';
-import {useNavigate } from 'react-router-dom';
-
+import toast, { Toaster } from "react-hot-toast";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 //Function Handle the password visibility icon
 export const EyeSlashFilledIcon = (props) => {
@@ -69,210 +68,247 @@ export const EyeFilledIcon = (props) => {
   );
 };
 
-
 export default function SignUp() {
-
   const [isVisible, setIsVisible] = useState(false);
   const [isVisibleRepass, setIsVisibleRepass] = useState(false);
   const toggleVisibility = () => setIsVisible(!isVisible);
   const toggleVisibilityRepass = () => setIsVisibleRepass(!isVisibleRepass);
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  
 
-  const schema = zod.object({
-    name:zod.string().min(3,'Your Name Must Be Longer Than 3 Char').max(15,'Your Name Must Be Shorter Than 15 Char'),
-    email:zod.email('Invalid E-mail'),
-    password:zod.string().regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,'Password Must Be 8 Char Contains Atleast One Uppercase, Lowercase, Number & Special Char'),
-    rePassword:zod.string(),
-    dateOfBirth:zod.string().regex(/^\d{4}-\d{2}-\d{2}$/,'Your Birthday is Required').refine(
-      (date)=>{
-        const userDate = new Date(date);
-        const today = new Date ();
-        today.setHours(0,0,0,0)
-        return userDate-today < -568080000000
-      },'You Must Be Older Than 18'
-    ),
-    gender:zod.enum(['male','female'],'You Must Choose From The Options')
-  }).refine((object)=>{
-    return object.password === object.rePassword
-  },{
-    error:'Repassword Must Match Password',
-    path: ["rePassword"]
-  })
+  const schema = zod
+    .object({
+      name: zod
+        .string()
+        .min(3, "Your Name Must Be Longer Than 3 Char")
+        .max(15, "Your Name Must Be Shorter Than 15 Char"),
+      email: zod.email("Invalid E-mail"),
+      password: zod
+        .string()
+        .regex(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+          "Password Must Be 8 Char Contains Atleast One Uppercase, Lowercase, Number & Special Char"
+        ),
+      rePassword: zod.string(),
+      dateOfBirth: zod
+        .string()
+        .regex(/^\d{4}-\d{2}-\d{2}$/, "Your Birthday is Required")
+        .refine((date) => {
+          const userDate = new Date(date);
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          return userDate - today < -568080000000;
+        }, "You Must Be Older Than 18"),
+      gender: zod.enum(["male", "female"], "Gender is required"),
+    })
+    .refine(
+      (object) => {
+        return object.password === object.rePassword;
+      },
+      {
+        error: "Repassword Must Match Password",
+        path: ["rePassword"],
+      }
+    );
 
   const form = useForm({
-    defaultValues:{
+    defaultValues: {
       name: "",
-      email:"",
-      password:"",
-      rePassword:"",
-      dateOfBirth:"",
-      gender:""
+      email: "",
+      password: "",
+      rePassword: "",
+      dateOfBirth: "",
+      gender: "",
     },
-    resolver:zodResolver(schema),
-    mode:'onBlur'
-  })
-  let {register,handleSubmit,formState,reset} = form;
-  
+    resolver: zodResolver(schema),
+    mode: "onBlur",
+  });
+  let { register, handleSubmit, formState, reset } = form;
+
   async function onSubmit(newUserData) {
     setIsLoading(true);
-    await axios.post('https://linked-posts.routemisr.com/users/signup',newUserData)
-    .then((response)=>{
-      setIsLoading(false);
-      reset();
-      toast.success('Succefully registered.', {
-        position: "bottom-right"
+    await axios
+      .post("https://linked-posts.routemisr.com/users/signup", newUserData)
+      .then((response) => {
+        setIsLoading(false);
+        reset();
+        toast.success("Succefully registered.", {
+          position: "bottom-right",
+        });
+        toast(() => (
+          <span>
+            Go to Sign in
+            <Button
+              className="ms-2"
+              onPress={() => {
+                navigate("/signin");
+              }}
+            >
+              {" "}
+              <b>Click here</b>
+            </Button>
+          </span>
+        ));
       })
-      toast(() => (
-        <span>
-          Go to Sign in 
-          <Button className='ms-2' onPress={() => {navigate('/signin')}}> <b>Click here</b></Button>
-        </span>
-))
-      ;
-    })
-    .catch((error)=>{
-      setIsLoading(false);
-      toast.error(error.response.data.error, {
-        position: "bottom-right"
-      })
-    })
+      .catch((error) => {
+        setIsLoading(false);
+        toast.error(error.response.data.error, {
+          position: "bottom-right",
+        });
+      });
   }
 
   return (
-    <div className='h-screen'>
-      <div className='container h-full md:flex  md:justify-center  md:items-center'>
-    <Toaster/>
-    <h2 className='text-6xl text-center md:ms-auto text-white font-extrabold p-7'>Sign UP <FaRegHandPointer className='text-6xl inline'/></h2>
-     <Form
-      className="w-full max-w-xs flex flex-col gap-4 m-auto font-semibold pb-6"
-      onReset={reset}
-      onSubmit={handleSubmit(onSubmit)}
-    >
-      <Input
-        label="Username"
-        labelPlacement="outside"
-        {...register("name")}
-        placeholder="Enter your username"
-        type="text"
-        isInvalid={Boolean(formState.errors.name)}
-        errorMessage={formState?.errors?.name?.message}
-      />
-    
-
-      <Input
-        isInvalid={Boolean(formState.errors.email)}
-        errorMessage={formState?.errors?.email?.message}
-        label="Email"
-        labelPlacement="outside"
-        {...register("email")}
-        placeholder="Enter your email"
-        type="email"
-      />
-
-      <Input
-        isInvalid={Boolean(formState.errors.password)}
-        errorMessage={formState?.errors?.password?.message}
-        label="Password"
-        labelPlacement="outside"
-        endContent={
-        <button
-          aria-label="toggle password visibility"
-          className="focus:outline-solid outline-transparent"
-          type="button"
-          onClick={toggleVisibility}
+    <div className="h-screen">
+      <div className="container h-full md:flex  md:justify-center  md:items-center">
+        <Toaster />
+        <h2 className="text-6xl text-center md:ms-auto text-white font-extrabold p-7">
+          Sign UP <FaRegHandPointer className="text-6xl inline" />
+        </h2>
+        <Form
+          className="w-full max-w-xs flex flex-col gap-4 m-auto font-semibold pb-6"
+          onReset={reset}
+          onSubmit={handleSubmit(onSubmit)}
         >
-          {isVisible ? (
-            <EyeSlashFilledIcon className="text-2xl text-default-400 pointer-events-none" />
-          ) : (
-            <EyeFilledIcon className="text-2xl text-default-400 pointer-events-none" />
-          )}
-        </button>
-      }
-        {...register("password")}
-        type={isVisible ? "text" : "password"}
-        placeholder="Enter a Password"
-      />
-
-      <Input
-        isInvalid={Boolean(formState.errors.rePassword)}
-        errorMessage={formState?.errors?.rePassword?.message}
-        label="Re-Password"
-        labelPlacement="outside"
-        endContent={
-        <button
-          aria-label="toggle password visibility"
-          className="focus:outline-solid outline-transparent"
-          type="button"
-          onClick={toggleVisibilityRepass}
-        >
-          {isVisibleRepass ? (
-            <EyeSlashFilledIcon className="text-2xl text-default-400 pointer-events-none" />
-          ) : (
-            <EyeFilledIcon className="text-2xl text-default-400 pointer-events-none" />
-          )}
-        </button>
-      }
-        {...register("rePassword")}
-        placeholder="Enter your Password Again"
-        type={isVisibleRepass ? "text" : "password"}      
-      />
-
-      <Input
-      isInvalid={Boolean(formState.errors.dateOfBirth)}
-      errorMessage={formState?.errors?.dateOfBirth?.message}
-      type='date' 
-      className="w-full"
-      label="Birth Date" 
-      labelPlacement="outside"
-      {...register("dateOfBirth")}/>
-      
-
-    <div className='flex flex-row'>
-      <label htmlFor="gender">Select your Gender</label>
-    <RadioGroup color="primary" {...register("gender")} isInvalid={Boolean(formState.errors.gender)}
-        errorMessage={formState?.errors?.gender?.message} className='flex-row flex-nowrap mx-3.5'> 
-      <Radio value="male">Male</Radio>
-      <Radio value="female">Female</Radio>
-    </RadioGroup>
-    </div>
-
-    <div className="flex flex-col gap-2 w-full ">
-        {isLoading?<Button
-      isLoading
-      color="primary"
-      spinner={
-        <svg
-          className="animate-spin h-5 w-5 text-current"
-          fill="none"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle
-            className="opacity-25"
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            strokeWidth="4"
+          <Input
+            label="Username"
+            labelPlacement="outside"
+            {...register("name")}
+            placeholder="Enter your username"
+            type="text"
+            isInvalid={Boolean(formState.errors.name)}
+            errorMessage={formState?.errors?.name?.message}
           />
-          <path
-            className="opacity-75"
-            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            fill="currentColor"
+
+          <Input
+            isInvalid={Boolean(formState.errors.email)}
+            errorMessage={formState?.errors?.email?.message}
+            label="Email"
+            labelPlacement="outside"
+            {...register("email")}
+            placeholder="Enter your email"
+            type="email"
           />
-        </svg>
-      }
-    >
-      Loading
-    </Button> :<Button  color="primary" type="submit">Submit</Button>}
-        <Button type="reset" variant="flat">
-          Reset
-        </Button>
+
+          <Input
+            isInvalid={Boolean(formState.errors.password)}
+            errorMessage={formState?.errors?.password?.message}
+            label="Password"
+            labelPlacement="outside"
+            endContent={
+              <button
+                aria-label="toggle password visibility"
+                className="focus:outline-solid outline-transparent"
+                type="button"
+                onClick={toggleVisibility}
+              >
+                {isVisible ? (
+                  <EyeSlashFilledIcon className="text-2xl text-default-400 pointer-events-none" />
+                ) : (
+                  <EyeFilledIcon className="text-2xl text-default-400 pointer-events-none" />
+                )}
+              </button>
+            }
+            {...register("password")}
+            type={isVisible ? "text" : "password"}
+            placeholder="Enter a Password"
+          />
+
+          <Input
+            isInvalid={Boolean(formState.errors.rePassword)}
+            errorMessage={formState?.errors?.rePassword?.message}
+            label="Re-Password"
+            labelPlacement="outside"
+            endContent={
+              <button
+                aria-label="toggle password visibility"
+                className="focus:outline-solid outline-transparent"
+                type="button"
+                onClick={toggleVisibilityRepass}
+              >
+                {isVisibleRepass ? (
+                  <EyeSlashFilledIcon className="text-2xl text-default-400 pointer-events-none" />
+                ) : (
+                  <EyeFilledIcon className="text-2xl text-default-400 pointer-events-none" />
+                )}
+              </button>
+            }
+            {...register("rePassword")}
+            placeholder="Enter your Password Again"
+            type={isVisibleRepass ? "text" : "password"}
+          />
+
+          <Input
+            isInvalid={Boolean(formState.errors.dateOfBirth)}
+            errorMessage={formState?.errors?.dateOfBirth?.message}
+            type="date"
+            className="w-full"
+            label="Birth Date"
+            labelPlacement="outside"
+            {...register("dateOfBirth")}
+          />
+
+          <Controller
+            name="gender"
+            control={form.control}
+            rules={{ required: "Gender is required" }}
+            render={({ field }) => (
+              <RadioGroup
+                label="Select your Gender"
+                color="primary"
+                value={field.value}
+                onValueChange={field.onChange}
+                isInvalid={Boolean(formState.errors.gender)}
+                errorMessage={formState?.errors?.gender?.message}
+                className="flex-row flex-nowrap mx-3.5"
+              >
+                <Radio value="female">Female</Radio>
+                <Radio value="male">Male</Radio>
+              </RadioGroup>
+            )}
+          />
+
+          <div className="flex flex-col gap-2 w-full ">
+            {isLoading ? (
+              <Button
+                isLoading
+                color="primary"
+                spinner={
+                  <svg
+                    className="animate-spin h-5 w-5 text-current"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                }
+              >
+                Loading
+              </Button>
+            ) : (
+              <Button color="primary" type="submit">
+                Submit
+              </Button>
+            )}
+            <Button type="reset" variant="flat">
+              Reset
+            </Button>
+          </div>
+        </Form>
+      </div>
     </div>
-    </Form>
-    </div>
-    </div>
-  )
+  );
 }
