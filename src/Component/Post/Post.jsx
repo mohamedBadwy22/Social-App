@@ -37,7 +37,7 @@ export default function Post({ post }) {
   
   return (
     <>
-      <Card className="max-w-[340px] min-w-xs my-6 pb-4" id={post?._id}>
+      <Card className="max-w-[540px] min-w-xs my-6 pb-4" id={post?._id}>
         <CardHeader className="justify-between">
           <div className="flex gap-5">
             <Avatar isBordered radius="full" size="md" src={post.user.photo} />
@@ -156,10 +156,11 @@ export default function Post({ post }) {
         </ModalContent>
       </Modal>
 
-      <Modal isOpen={isPhotoOpen} placement="center" size="lg" className="max-h-screen"
+      <Modal isOpen={isPhotoOpen} placement="center" size="xl" className="max-h-11/12 overflow-y-visible"
       classNames={{
           backdrop: "bg-linear-to-t from-zinc-900 to-zinc-900/10 backdrop-opacity-20",
-          closeButton:'hidden'
+          closeButton:'hidden',
+          base:'bg-transparent shadow-2xs border-0 p-0 m-0 '
         }}
       >
         <ModalContent>

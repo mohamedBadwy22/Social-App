@@ -8,7 +8,7 @@ import { AuthorizedContext } from '../../Context/AuthorizedContext/AuthorizedCon
 export default function Hero() {
     let {token} =  useContext(AuthorizedContext);
   return (
-    <section className="container flex justify-center items-center bg-white/25 rounded-es-full rounded-se-full h-full">
+    <section className="container h-screen flex justify-center items-center bg-white/25 rounded-es-full rounded-se-full">
     <div className="h-fit py-8 px-4 mx-auto text-center lg:py-16 lg:px-12">
         <div className="inline-flex justify-between items-center py-1 px-1 pr-4 mb-7 text-sm text-gray-700 bg-gray-100 rounded-full " >
             <span className="text-xs bg-primary-600 rounded-full text-white px-4 py-1.5 mr-3">New</span> <span className="text-sm font-medium">The Social App is out! See what's new</span> 

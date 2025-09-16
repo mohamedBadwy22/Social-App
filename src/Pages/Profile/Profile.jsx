@@ -55,7 +55,7 @@ export default function Profile(props) {
 
 
   return (
-    <div className="container flex sm:flex-row flex-col sm:justify-center">
+    <div className="container min-h-screen gap-5 flex sm:flex-row flex-col sm:justify-center">
       <div className="w-full sm:w-1/2 md:w-1/3 bg-white">
         <div className="flex flex-col items-center sticky inset-0 md:pt-10 py-8">
           <div className="relative">
