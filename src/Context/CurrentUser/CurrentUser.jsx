@@ -11,13 +11,13 @@ export default function CurrentUserProvider (props) {
     const [currentUserData, setCurrentUserData] = useState(null)
 
     async function callAPI() {
-        await axios.get('https://linked-posts.routemisr.com/users/profile-data',{
+        await axios.get('https://route-posts.routemisr.com/users/profile-data',{
             headers:{
                 token
             }
         })
         .then((response)=>{
-            setCurrentUserData(response.data.user);
+            setCurrentUserData(response.data.data.user);
         })
     }
 

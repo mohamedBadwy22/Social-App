@@ -20,7 +20,7 @@ export default function DeleteItem({ id, from }) {
   async function deleteItem() {
     setIsLoading(true);
     await axios
-      .delete(`https://linked-posts.routemisr.com/${from}/${id}`, {
+      .delete(`https://route-posts.routemisr.com/${from}/${id}`, {
         headers: {
           token,
         },

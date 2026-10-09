@@ -40,7 +40,7 @@ export default function Profile(props) {
   let {token} = useContext(AuthorizedContext);
 
    function getUserPosts () {
-    return axios.get('https://linked-posts.routemisr.com/users/664bcf3e33da217c4af21f00/posts?limit=50',{
+    return axios.get('https://route-posts.routemisr.com/users/664bcf3e33da217c4af21f00/posts?limit=50',{
       headers:{
         token
       }
@@ -130,7 +130,7 @@ export default function Profile(props) {
         </div>:
         <div className={`flex flex-col items-center}` }>
           <div className='mt-6 gap-3'>
-            {data?.data.posts.map((post)=>{
+            {data?.data?.data?.posts.map((post)=>{
                 return <Post post={post} key={post._id} />
             })}
           </div>

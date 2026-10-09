@@ -104,7 +104,7 @@ export default function Post({ post }) {
               className=" text-default-400 text-small"
             >
               <span className="font-semibold text-default-400 text-small">
-                {post.comments.length}{" "}
+                {post.comments?.length}{" "}
               </span>
               Comment <FaComment className="inline mb-1" />
             </button>

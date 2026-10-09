@@ -14,7 +14,7 @@ export default function () {
   const [page, setPage] = useState(1);
 
    function getAllPosts () {
-    return axios.get(`https://linked-posts.routemisr.com/posts?page=${page}&&limit=20`,{
+    return axios.get(`https://route-posts.routemisr.com/posts?page=${page}&&limit=20`,{
       headers:{
         token
       }
@@ -27,7 +27,6 @@ export default function () {
     queryFn : getAllPosts,
     notifyOnChangeProps: 'all'
   }))
-
   
   
   return (
@@ -38,11 +37,11 @@ export default function () {
     </div>:
     <div className='container flex flex-col items-center'>
       <div className='mt-6 gap-3'>
-        {data?.data.posts.map((post,index)=>{
+        {data?.data?.data?.posts.map((post,index)=>{
           return <Post post={post} key={post._id} />
         })}
       </div>
-      <Pagination onChange={(pageNumberSelected)=>setPage(pageNumberSelected)} className='mb-4' initialPage={page} total={data?.data?.paginationInfo?.numberOfPages} />
+      <Pagination onChange={(pageNumberSelected)=>setPage(pageNumberSelected)} className='mb-4' initialPage={page} total={data?.data?.data?.paginationInfo?.numberOfPages} />
     </div>}
 
     {isError?

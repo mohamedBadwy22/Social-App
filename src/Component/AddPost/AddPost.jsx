@@ -59,7 +59,7 @@ export default function AddPost() {
         proccesdData.image = {};
     }
     
-    await axios.post('https://linked-posts.routemisr.com/posts',
+    await axios.post('https://route-posts.routemisr.com/posts',
             proccesdData,
             {
                 headers :{
@@ -82,7 +82,7 @@ export default function AddPost() {
         })
         .catch((error)=>{
             setIsLoading(false);
-            toast.error("Something Went Wrong !");
+            toast.error(error.response.data.message);
         })
   }
 

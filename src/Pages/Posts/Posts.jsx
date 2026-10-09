@@ -12,7 +12,7 @@ export default function () {
   let {token} = useContext(AuthorizedContext);
 
    function getUserPosts () {
-    return axios.get('https://linked-posts.routemisr.com/users/664bcf3e33da217c4af21f00/posts?limit=50',{
+    return axios.get('https://route-posts.routemisr.com/users/664bcf3e33da217c4af21f00/posts?limit=50',{
       headers:{
         token
       }
@@ -32,9 +32,9 @@ export default function () {
     {isLoading?<div className='h-screen flex justify-center items-center'>
       <span className="loader"></span>
     </div>:
-    <div className={`container flex flex-col items-center ${data?.data.posts.length<=1?'h-screen':''}` }>
+    <div className={`container flex flex-col items-center ${data?.data?.data?.posts.length<=1?'h-screen':''}` }>
       <div className='mt-6 gap-3'>
-        {data?.data.posts.map((post,index)=>{
+        {data?.data?.data?.posts.map((post,index)=>{
           return <Post post={post} key={post._id} />
         })}
       </div>

@@ -102,7 +102,7 @@ export default function ChangePassword() {
   
   async function onSubmit(newUserData) {
     setIsLoading(true);
-    await axios.patch('https://linked-posts.routemisr.com/users/change-password',newUserData,{
+    await axios.patch('https://route-posts.routemisr.com/users/change-password',newUserData,{
       headers:{
         token
       }
@@ -110,11 +110,11 @@ export default function ChangePassword() {
     .then((response)=>{
       setIsLoading(false);
       reset();
-      setToken(response.data.token);
+      setToken(response.data.data.token);
       if (localStorage.getItem('token')) {
-        localStorage.setItem('token',response.data.token);
+        localStorage.setItem('token',response.data.data.token);
       } else {
-        sessionStorage.setItem('token',response.data.token);
+        sessionStorage.setItem('token',response.data.data.token);
       }
       toast.success('Password Changed Succefully.', {
         position: "bottom-right"
@@ -122,7 +122,7 @@ export default function ChangePassword() {
     })
     .catch((error)=>{
       setIsLoading(false);      
-      toast.error('Something went wrong', {
+      toast.error(error.response.data.message, {
         position: "bottom-right"
       })
     })

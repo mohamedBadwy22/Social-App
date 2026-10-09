@@ -31,7 +31,7 @@ export default function AddComment({postId,setIsCommentAdded}) {
   
   async function onSubmit(UserData) {
     setIsLoading(true);
-    await axios.post('https://linked-posts.routemisr.com/comments',
+    await axios.post('https://route-posts.routemisr.com/comments',
         {
             content:UserData.content,
             post:postId
@@ -48,7 +48,7 @@ export default function AddComment({postId,setIsCommentAdded}) {
     })
     .catch((error)=>{
       setIsLoading(false);
-      toast.error('You must add Content', {
+      toast.error(error.response.data.message, {
         position: "bottom-right"
       })    
     })

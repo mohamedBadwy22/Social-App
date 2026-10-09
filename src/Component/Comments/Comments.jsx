@@ -19,7 +19,7 @@ export default function Comments({postId,isCommentAdded,setIsCommentAdded}) {
      function getAllComments () {
         setIsCommentAdded(false);
         setWait(true);
-        return axios.get(`https://linked-posts.routemisr.com/posts/${postId}/comments`,{
+        return axios.get(`https://route-posts.routemisr.com/posts/${postId}/comments`,{
       headers:{
         token
       }
@@ -42,7 +42,7 @@ export default function Comments({postId,isCommentAdded,setIsCommentAdded}) {
     <>
     {wait?<div className='h-screen flex justify-center items-center'>
       <span className="commentLoader"></span>
-    </div>:data?.data?.comments.map((comment)=>{
+    </div>:data?.data?.data?.comments.map((comment)=>{
             return comment.content?
             <Card key={comment.id} className="max-w-[400px] overflow-visible">
 

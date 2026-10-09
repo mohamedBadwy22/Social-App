@@ -128,7 +128,7 @@ export default function SignUp() {
   async function onSubmit(newUserData) {
     setIsLoading(true);
     await axios
-      .post("https://linked-posts.routemisr.com/users/signup", newUserData)
+      .post("https://route-posts.routemisr.com/users/signup", newUserData)
       .then((response) => {
         setIsLoading(false);
         reset();
@@ -152,7 +152,7 @@ export default function SignUp() {
       })
       .catch((error) => {
         setIsLoading(false);
-        toast.error(error.response.data.error, {
+        toast.error(error.response.data.message, {
           position: "bottom-right",
         });
       });

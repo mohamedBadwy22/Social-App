@@ -48,7 +48,7 @@ export default function UploadPhoto() {
     setIsLoading(true);
     const myData = new FormData();
     myData.append('photo',userData.photo[0]);
-    await axios.put('https://linked-posts.routemisr.com/users/upload-photo',
+    await axios.put('https://route-posts.routemisr.com/users/upload-photo',
       myData
       ,{
         headers:{
@@ -72,7 +72,7 @@ export default function UploadPhoto() {
     .catch((error)=>{
       setIsLoading(false);
       handleReturn();
-      toast.error("Something Went Wrong !");
+      toast.error(error.response.data.message);
     })    
   }
 
